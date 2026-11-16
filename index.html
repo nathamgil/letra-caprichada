@@ -198,9 +198,11 @@ footer{padding:28px 0 40px;font-size:14px;color:var(--suave);text-align:center}
 <script>
 // Unico lugar para trocar preco e link do checkout.
 const PRECO = "19,90";
-const CHECKOUT_URL = ""; // cole aqui o link do checkout (Cakto/Kiwify)
+const CHECKOUT_URL = "https://pay.cakto.com.br/e9h6iyt_1329857";
 document.querySelectorAll("[data-preco]").forEach(e => e.textContent = PRECO);
-document.querySelectorAll("[data-final]").forEach(a => { if (CHECKOUT_URL) a.href = CHECKOUT_URL; else a.href = "#oferta"; });
+// Repassa as UTMs do anúncio para o checkout, para a Cakto atribuir a venda.
+const destino = (() => { try { const u = new URL(CHECKOUT_URL); new URLSearchParams(location.search).forEach((v, k) => u.searchParams.set(k, v)); return u.toString(); } catch (e) { return CHECKOUT_URL; } })();
+document.querySelectorAll("[data-checkout]").forEach(a => { a.href = destino; });
 </script>
 </body>
 </html>
