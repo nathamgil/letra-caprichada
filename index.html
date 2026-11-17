@@ -203,6 +203,18 @@ document.querySelectorAll("[data-preco]").forEach(e => e.textContent = PRECO);
 // Repassa as UTMs do anúncio para o checkout, para a Cakto atribuir a venda.
 const destino = (() => { try { const u = new URL(CHECKOUT_URL); new URLSearchParams(location.search).forEach((v, k) => u.searchParams.set(k, v)); return u.toString(); } catch (e) { return CHECKOUT_URL; } })();
 document.querySelectorAll("[data-checkout]").forEach(a => { a.href = destino; });
+
+// Pixel da Meta. Fica desligado enquanto PIXEL_ID estiver vazio.
+// PageView na visita; InitiateCheckout no clique do botao. A compra (Purchase) quem dispara e a Cakto.
+const PIXEL_ID = "1685486813244020";
+if (PIXEL_ID) {
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq("init", PIXEL_ID);
+  fbq("track", "PageView");
+  document.querySelectorAll("[data-checkout]").forEach(a => a.addEventListener("click", () => {
+    fbq("track", "InitiateCheckout", { value: 19.90, currency: "BRL", content_name: "Letra Caprichada" });
+  }));
+}
 </script>
 </body>
 </html>
